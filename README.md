@@ -1,8 +1,8 @@
-# MCP servers for browser automation, compared (2026)
+# Best browser automation MCP server for Claude, Cursor and ChatGPT: 8 servers compared (2026)
 
 An MCP server lets an assistant such as Claude, ChatGPT, Cursor or Claude Code drive a browser with no integration code. The main choices split in two: **local** servers that open a browser on your own machine (Playwright MCP is the common one) and **hosted** servers that drive a cloud browser (Browserbase, Steel, Kernel, Anchor Browser, Browser Use, Hyperbrowser and TinyFish). Local is simplest for personal use and your own logged-in tabs; hosted is what you want for agents that run on a server, in parallel, or inside accounts that must stay signed in between runs.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of one of the hosted servers below. Every cell paraphrases the provider's own docs (linked), read Dec 21, 2026 (Browserbase setup page as stored Oct 28, 2026). Prices, limits and success-rate claims are left out on purpose. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of one of the hosted servers below. Every cell paraphrases the provider's own docs (linked), read Dec 21, 2026 (Browserbase setup page as stored Oct 28, 2026); Browser Use, Hyperbrowser, Kernel and TinyFish MCP pages re-read Dec 22. Prices, limits and success-rate claims are left out on purpose. Vendors are welcome to open an issue or PR to correct their row.
 
 ## The list
 
@@ -16,6 +16,19 @@ An MCP server lets an assistant such as Claude, ChatGPT, Cursor or Claude Code d
 | [Browser Use](https://docs.browser-use.com/cloud/guides/mcp-server.md) | Hosted, api.browser-use.com/v3/mcp; a local server also exists ([docs](https://docs.browser-use.com/open-source/mcp.md)) | Remote MCP URL with an `Authorization: Bearer` API key | Browser profiles (`list_browser_profiles` tool) |
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/integrations/mcp) | Hosted, mcp.hyperbrowser.ai/mcp/web (web tools) or /mcp (adds browser sessions) | Remote MCP URL with OAuth sign-in | Persistent profiles in the `browser` toolset ([docs](https://www.hyperbrowser.ai/docs/sessions/profiles)) |
 | [TinyFish](https://docs.tinyfish.ai/mcp-integration/index.md) | Hosted, agent.tinyfish.ai/mcp | Claude connector, ChatGPT plugin, or remote MCP URL with OAuth | TinyProfiles and TinyVault ([docs](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md)) |
+
+## Claude, Cursor or ChatGPT: which clients each setup page names
+
+From the MCP setup pages re-read Dec 22, 2026. "Not named" means that page does not give setup for that client. It may still work as a generic remote MCP server.
+
+| MCP server | Claude / Claude Code | Cursor | ChatGPT | Auth |
+|---|---|---|---|---|
+| [Browser Use](https://docs.browser-use.com/cloud/guides/mcp-server.md) | Claude Desktop, Claude Code | Yes | Not named | `Authorization: Bearer` API key (or `x-browser-use-api-key`) |
+| [Hyperbrowser](https://www.hyperbrowser.ai/docs/integrations/mcp) | Claude.ai, Claude Code | Not named | Yes | OAuth 2.0; `/mcp/web` asks only for tool scope |
+| [Kernel](https://www.kernel.sh/docs/reference/mcp-server) | Claude, Claude Code | Yes (`kernel mcp install --target cursor`) | Not named | OAuth 2.1, or an API key |
+| [TinyFish](https://docs.tinyfish.ai/mcp-integration/index.md) | Claude plugin, Claude Code | Yes | Plugin, or custom connector at agent.tinyfish.ai/mcp/chatgpt | OAuth 2.1, or an API key header |
+
+For Playwright MCP, Browserbase, Steel and Anchor, see their linked pages in the list above.
 
 ## Clicks or goals?
 
